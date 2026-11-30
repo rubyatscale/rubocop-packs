@@ -1,7 +1,7 @@
 # typed: strict
 # frozen_string_literal: true
 
-require 'rubocop/packs/private'
+require "rubocop/packs/private"
 
 module RuboCop
   module Packs

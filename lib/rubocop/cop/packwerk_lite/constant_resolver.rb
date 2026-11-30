@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 # For String#underscore
-require 'active_support/core_ext/string/inflections'
+require "active_support/core_ext/string/inflections"
 
 module RuboCop
   module Cop
@@ -48,13 +48,13 @@ module RuboCop
             # PackwerkExtensions should have a method to take in a path and determine if the file is public.
             # For now, we put it here and only support the public folder (and not specific private constants).
             # However, if we declare that dependency we may want to extract this into `rubocop-packwerk_lite` or something like that!
-            constant_definition_location.to_s.include?('/public/')
+            constant_definition_location.to_s.include?("/public/")
           end
 
           #: (RuboCop::AST::ConstNode node, RuboCop::AST::ProcessedSource processed_source) -> ConstantReference?
           def self.resolve(node, processed_source)
             constant_name = node.const_name
-            namespaces = constant_name.split('::')
+            namespaces = constant_name.split("::")
             global_namespace = namespaces.first
 
             expected_containing_pack_last_name = global_namespace.underscore
@@ -67,7 +67,7 @@ module RuboCop
             if namespaces.one?
               found_files = expected_containing_pack.directory.glob("app/*/#{expected_containing_pack_last_name}.rb")
             else
-              expected_location_in_pack = namespaces[1..].map(&:underscore).join('/')
+              expected_location_in_pack = namespaces[1..].map(&:underscore).join("/")
               found_files = expected_containing_pack.directory.glob("app/*/#{expected_containing_pack_last_name}/#{expected_location_in_pack}.rb")
             end
 

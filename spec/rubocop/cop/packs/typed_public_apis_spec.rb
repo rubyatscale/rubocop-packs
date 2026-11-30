@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 RSpec.describe RuboCop::Cop::Packs::TypedPublicApis, :config do
-  context 'a private class is typed false' do
+  context "a private class is typed false" do
     let(:source) do
       <<~RUBY
         # typed: false
@@ -11,10 +11,10 @@ RSpec.describe RuboCop::Cop::Packs::TypedPublicApis, :config do
       RUBY
     end
 
-    it { expect_no_offenses source, 'packs/foo/app/services/foo.rb' }
+    it { expect_no_offenses source, "packs/foo/app/services/foo.rb" }
   end
 
-  context 'a public class is typed false' do
+  context "a public class is typed false" do
     let(:source) do
       <<~RUBY
         # typed: false
@@ -24,6 +24,6 @@ RSpec.describe RuboCop::Cop::Packs::TypedPublicApis, :config do
       RUBY
     end
 
-    it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+    it { expect_offense source, "packs/foo/app/public/foo.rb" }
   end
 end

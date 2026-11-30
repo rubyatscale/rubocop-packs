@@ -177,14 +177,14 @@ module RuboCop
         # The comments Sorbet reads in place of a `sig`'s modifiers, such as `# @override` for `override`,
         # plus `@without_runtime`, which `spoom srb sigs translate` writes for `T::Sig::WithoutRuntime.sig`.
         SORBET_METHOD_ANNOTATIONS = [
-          '@abstract',
-          '@final',
-          '@overridable',
-          '@override',
-          '@override(allow_incompatible: true)',
-          '@override(allow_incompatible: false)',
-          '@override(allow_incompatible: :visibility)',
-          '@without_runtime',
+          "@abstract",
+          "@final",
+          "@overridable",
+          "@override",
+          "@override(allow_incompatible: true)",
+          "@override(allow_incompatible: false)",
+          "@override(allow_incompatible: :visibility)",
+          "@without_runtime",
         ].freeze
 
         # An rbs-inline annotation, the indented or blank lines that continue one, and the `--` that starts
@@ -213,7 +213,7 @@ module RuboCop
         #: ((RuboCop::AST::DefNode | RuboCop::AST::SendNode) node) -> void
         def check(node)
           # This cop only applies for ruby files in `app/public`
-          return if !processed_source.file_path.include?('app/public')
+          return if !processed_source.file_path.include?("app/public")
           return if non_public_method?(node) && !require_for_non_public_methods?
 
           left_sibling = node.left_sibling
@@ -287,7 +287,7 @@ module RuboCop
           comments = adjacent_comments(preceding_lines)
 
           (comments - rbs_comments(comments)).any? do |comment|
-            !comment.text.delete_prefix('#').strip.empty? &&
+            !comment.text.delete_prefix("#").strip.empty? &&
               !AnnotationComment.new(comment, annotation_keywords).annotation? &&
               !interpreter_directive_comment?(comment) &&
               !rubocop_directive_comment?(comment)
@@ -312,12 +312,12 @@ module RuboCop
 
           entries.flat_map do |entry|
             if entry.fetch(0).text.match?(RBS_INLINE_ANNOTATION)
-              annotation = entry.map { |comment| comment.text.delete_prefix('#') }.join("\n")
+              annotation = entry.map { |comment| comment.text.delete_prefix("#") }.join("\n")
               annotation.match?(RBS_INLINE_DESCRIPTION) ? [] : entry
             else
               entry.select do |comment|
                 comment.text.match?(RBS_SIGNATURE) ||
-                  SORBET_METHOD_ANNOTATIONS.include?(comment.text.delete_prefix('#').strip)
+                  SORBET_METHOD_ANNOTATIONS.include?(comment.text.delete_prefix("#").strip)
               end
             end
           end

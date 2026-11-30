@@ -32,16 +32,16 @@ module RuboCop
         #: (RuboCop::AST::DefNode node) -> void
         def on_def(node)
           # This cop only applies for ruby files in `app/public`
-          return if !processed_source.file_path.include?('app/public/')
+          return if !processed_source.file_path.include?("app/public/")
 
           # Looked at https://www.rubydoc.info/gems/rubocop/RuboCop/Cop/Lint/MissingSuper source code as inspiration for this part.
           class_node = node.each_ancestor(:class).first
           module_node = node.each_ancestor(:module).first
           parent_class = class_node&.parent_class || module_node&.parent
 
-          acceptable_parent_classes = cop_config['AcceptableParentClasses'] || []
+          acceptable_parent_classes = cop_config["AcceptableParentClasses"] || []
 
-          uses_implicit_static_methods = node.each_ancestor(:sclass).first&.identifier&.source == 'self'
+          uses_implicit_static_methods = node.each_ancestor(:sclass).first&.identifier&.source == "self"
           class_is_allowed_to_have_instance_methods = acceptable_parent_classes.include?(parent_class&.const_name)
           return if uses_implicit_static_methods || class_is_allowed_to_have_instance_methods
 
@@ -59,7 +59,7 @@ module RuboCop
 
         #: ((RuboCop::AST::ClassNode | RuboCop::AST::ModuleNode)? node) -> bool
         def node_includes_acceptable_mixin?(node)
-          acceptable_mixins = cop_config['AcceptableMixins'] || []
+          acceptable_mixins = cop_config["AcceptableMixins"] || []
           return false if node.nil?
 
           node.descendants.any? do |d|

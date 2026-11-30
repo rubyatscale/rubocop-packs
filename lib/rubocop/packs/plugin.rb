@@ -1,7 +1,7 @@
 # typed: strict
 # frozen_string_literal: true
 
-require 'lint_roller'
+require "lint_roller"
 
 module RuboCop
   module Packs
@@ -10,10 +10,10 @@ module RuboCop
       #: -> LintRoller::About
       def about
         LintRoller::About.new(
-          name: 'rubocop-packs',
+          name: "rubocop-packs",
           version: VERSION,
-          homepage: 'https://github.com/rubyatscale/rubocop-packs',
-          description: 'A collection of Rubocop rules for gradually modularizing a ruby codebase'
+          homepage: "https://github.com/rubyatscale/rubocop-packs",
+          description: "A collection of Rubocop rules for gradually modularizing a ruby codebase"
         )
       end
 
@@ -27,7 +27,7 @@ module RuboCop
         LintRoller::Rules.new(
           type: :path,
           config_format: :rubocop,
-          value: Pathname.new(__dir__).join('../../../config/default.yml')
+          value: Pathname.new(__dir__).join("../../../config/default.yml")
         )
       end
     end

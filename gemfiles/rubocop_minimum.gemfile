@@ -4,10 +4,10 @@
 # Gemfile.lock cannot. Keep the pin in sync with the gemspec's rubocop floor.
 # Development-only gems such as rubocop-gusto are left out because they need a
 # newer rubocop and the specs do not use them.
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-gem 'rubocop', '1.75.2'
-gem 'rubocop-packs', path: '..'
+gem "rubocop", "1.75.2"
+gem "rubocop-packs", path: ".."
 
-gem 'rspec', '~> 3.0'
-gem 'simplecov'
+gem "rspec", "~> 3.0"
+gem "simplecov"

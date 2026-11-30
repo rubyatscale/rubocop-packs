@@ -118,3 +118,10 @@ Style/RedundantCondition:
 # This cop is annoying with typed configuration
 Style/TrivialAccessors:
   Enabled: false
+
+RSpec/NotToNot:
+  Enabled: true
+
+Style/StringLiterals:
+  Enabled: true
+  EnforcedStyle: double_quotes
