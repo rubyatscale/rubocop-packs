@@ -62,21 +62,21 @@ module RuboCop
             # Therefore, for our implementation, we substitute out the non-namespace producing portions of the filename to count the number of namespaces.
             # Note this will *not work* properly in applications that have different assumptions about autoloading.
 
-            path_without_package_base = relative_filename.gsub(%r(#{package_name}/app/), '')
-            if path_without_package_base.include?('/concerns/')
-              autoload_folder_name = path_without_package_base.split('/').first(2).join('/')
+            path_without_package_base = relative_filename.gsub(%r(#{package_name}/app/), "")
+            if path_without_package_base.include?("/concerns/")
+              autoload_folder_name = path_without_package_base.split("/").first(2).join("/")
             else
-              autoload_folder_name = path_without_package_base.split('/').fetch(0)
+              autoload_folder_name = path_without_package_base.split("/").fetch(0)
             end
 
-            remaining_file_path = path_without_package_base.gsub(%r(\A#{autoload_folder_name}/), '')
+            remaining_file_path = path_without_package_base.gsub(%r(\A#{autoload_folder_name}/), "")
             actual_namespace = get_actual_namespace(remaining_file_path, package_name)
 
             app_or_lib =
-              if relative_filename.include?('app/')
-                'app'
-              elsif relative_filename.include?('lib/')
-                'lib'
+              if relative_filename.include?("app/")
+                "app"
+              elsif relative_filename.include?("lib/")
+                "lib"
               else
                 raise ArgumentError, "#{relative_filename} is in neither app/ nor lib/"
               end
@@ -92,7 +92,7 @@ module RuboCop
             relative_desired_path = absolute_desired_path.relative_path_from(root_pathname)
 
             NamespaceContext.new(
-              current_namespace: actual_namespace.split('::').fetch(0),
+              current_namespace: actual_namespace.split("::").fetch(0),
               current_fully_qualified_constant: actual_namespace,
               expected_namespace: get_pack_based_namespace(package_for_path),
               expected_filepath: relative_desired_path.to_s
@@ -115,7 +115,7 @@ module RuboCop
           def get_actual_namespace(remaining_file_path, package_name)
             # If the remaining file path is a ruby file (not a directory), then it establishes a global namespace
             # Otherwise, per Zeitwerk's conventions as listed above, its a directory that establishes another global namespace
-            remaining_file_path.split('/').map { |entry| entry.gsub('.rb', '').camelize }.join('::')
+            remaining_file_path.split("/").map { |entry| entry.gsub(".rb", "").camelize }.join("::")
           end
         end
 

@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 # For String#camelize
-require 'active_support/core_ext/string/inflections'
-require 'rubocop/cop/packs/root_namespace_is_pack_name/desired_zeitwerk_api'
+require "active_support/core_ext/string/inflections"
+require "rubocop/cop/packs/root_namespace_is_pack_name/desired_zeitwerk_api"
 
 module RuboCop
   module Cop
@@ -33,9 +33,9 @@ module RuboCop
           relative_filepath = absolute_filepath.relative_path_from(Pathname.pwd)
           relative_filename = relative_filepath.to_s
 
-          return if relative_filepath.extname != '.rb'
-          return if relative_filename.include?('spec/')
-          return if !relative_filename.include?('app/')
+          return if relative_filepath.extname != ".rb"
+          return if relative_filename.include?("spec/")
+          return if !relative_filename.include?("app/")
 
           relative_filename = relative_filepath.to_s
           package_for_path = ::Packs.for_file(relative_filename)
@@ -66,7 +66,7 @@ module RuboCop
             add_offense(
               source_range(processed_source.buffer, 1, 0),
               message: format(
-                'Based on the filepath, this file defines `%{current_fully_qualified_constant}`, but it should be namespaced as `%{expected_namespace}::%{current_fully_qualified_constant}` with path `%{expected_path}`.',
+                "Based on the filepath, this file defines `%{current_fully_qualified_constant}`, but it should be namespaced as `%{expected_namespace}::%{current_fully_qualified_constant}` with path `%{expected_path}`.",
                 package_name:,
                 expected_namespace:,
                 expected_path: relative_desired_path,

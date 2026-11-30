@@ -23,10 +23,10 @@ module RuboCop
         end
 
         #: (ConstantResolver::ConstantReference constant_reference, ?type: String) -> bool
-        def self.violation_in_package_todo_yml?(constant_reference, type: 'privacy')
+        def self.violation_in_package_todo_yml?(constant_reference, type: "privacy")
           existing_violations = ParsePackwerk::PackageTodo.for(constant_reference.referencing_package).violations
           existing_violations.any? do |v|
-            v.class_name == "::#{constant_reference.constant_name}" && (type == 'privacy' ? v.privacy? : v.dependency?)
+            v.class_name == "::#{constant_reference.constant_name}" && (type == "privacy" ? v.privacy? : v.dependency?)
           end
         end
       end

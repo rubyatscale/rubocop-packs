@@ -8,16 +8,16 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
   # must be set under Packs/DocumentedPublicApis to reach this cop.
   let(:config) do
     RuboCop::Config.new(
-      'Style/CommentAnnotation' => {
-        'Keywords' => %w(TODO FIXME OPTIMIZE HACK REVIEW),
+      "Style/CommentAnnotation" => {
+        "Keywords" => %w(TODO FIXME OPTIMIZE HACK REVIEW),
       },
-      'Packs/DocumentedPublicApis' => {
-        'RequireForNonPublicMethods' => true,
+      "Packs/DocumentedPublicApis" => {
+        "RequireForNonPublicMethods" => true,
       }
     )
   end
 
-  context 'when class defines an instance method with no sig and no documentation' do
+  context "when class defines an instance method with no sig and no documentation" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -28,10 +28,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+    it { expect_offense source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'when private class defines an instance method with no sig and no documentation' do
+  context "when private class defines an instance method with no sig and no documentation" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -41,10 +41,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_no_offenses source, 'packs/foo/app/service/foo.rb' }
+    it { expect_no_offenses source, "packs/foo/app/service/foo.rb" }
   end
 
-  context 'when class defines an instance method with no sig and with documentation' do
+  context "when class defines an instance method with no sig and with documentation" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -56,10 +56,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+    it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'when class defines an instance method with a sig and no documentation' do
+  context "when class defines an instance method with a sig and no documentation" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -71,10 +71,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+    it { expect_offense source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'when class defines an instance method with a sig and with documentation below the sig' do
+  context "when class defines an instance method with a sig and with documentation below the sig" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -89,10 +89,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
     end
 
     # This violates because the docs are between the sig and method
-    it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+    it { expect_offense source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'when class defines an instance method with a single-line sig and with documentation above the sig' do
+  context "when class defines an instance method with a single-line sig and with documentation above the sig" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -105,10 +105,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+    it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'when class defines an instance method with a multi line sig and with documentation above the sig' do
+  context "when class defines an instance method with a multi line sig and with documentation above the sig" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -123,10 +123,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+    it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'when class defines an instance method with a final sig and no documentation' do
+  context "when class defines an instance method with a final sig and no documentation" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -138,10 +138,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+    it { expect_offense source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'when class defines an instance method with a final sig and with documentation above the sig' do
+  context "when class defines an instance method with a final sig and with documentation above the sig" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -153,10 +153,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+    it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'when class defines an instance method with a runtime-free sig and with documentation above the sig' do
+  context "when class defines an instance method with a runtime-free sig and with documentation above the sig" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -168,10 +168,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+    it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'when class defines an instance method with a top-level runtime-free sig and with documentation above the sig' do
+  context "when class defines an instance method with a top-level runtime-free sig and with documentation above the sig" do
     let(:source) do
       <<~RUBY
         class Foo
@@ -183,10 +183,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+    it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'when an undocumented method follows a block whose body contains a sig' do
+  context "when an undocumented method follows a block whose body contains a sig" do
     let(:source) do
       <<~RUBY
         module Foo
@@ -205,11 +205,11 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       RUBY
     end
 
-    it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+    it { expect_offense source, "packs/foo/app/public/foo.rb" }
   end
 
-  context 'with RBS comment signatures' do
-    context 'when an instance method has an RBS signature and no documentation' do
+  context "with RBS comment signatures" do
+    context "when an instance method has an RBS signature and no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -221,10 +221,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has a multi-line RBS signature and no documentation' do
+    context "when an instance method has a multi-line RBS signature and no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -238,10 +238,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a singleton method has Sorbet annotations, an RBS signature and no documentation' do
+    context "when a singleton method has Sorbet annotations, an RBS signature and no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -255,10 +255,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has every Sorbet annotation, an RBS signature and no documentation' do
+    context "when an instance method has every Sorbet annotation, an RBS signature and no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -278,10 +278,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has a YARD tag with a description and an RBS signature' do
+    context "when an instance method has a YARD tag with a description and an RBS signature" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -293,10 +293,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has a rubocop directive, an RBS signature and no documentation' do
+    context "when an instance method has a rubocop directive, an RBS signature and no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -309,10 +309,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has an annotation keyword, an RBS signature and no documentation' do
+    context "when an instance method has an annotation keyword, an RBS signature and no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -325,10 +325,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has documentation above Sorbet annotations and an RBS signature' do
+    context "when an instance method has documentation above Sorbet annotations and an RBS signature" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -341,10 +341,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has documentation between the RBS signature and the method' do
+    context "when an instance method has documentation between the RBS signature and the method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -358,10 +358,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
 
       # Sorbet ignores other comments when it pairs an RBS signature with its method, so documentation can
       # sit between them. Documentation below a `sig` doesn't count, since the cop reads it above the `sig`.
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a comment is separated from an RBS signature by a blank line' do
+    context "when a comment is separated from an RBS signature by a blank line" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -375,10 +375,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has only a Sorbet annotation above its sig' do
+    context "when an instance method has only a Sorbet annotation above its sig" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -391,10 +391,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an undocumented method with an RBS signature uses the private modifier' do
+    context "when an undocumented method with an RBS signature uses the private modifier" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -406,10 +406,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a documented method with an RBS signature uses the private modifier' do
+    context "when a documented method with an RBS signature uses the private modifier" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -421,10 +421,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has rbs-inline annotations and no documentation' do
+    context "when an instance method has rbs-inline annotations and no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -438,10 +438,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has a multi-line rbs-inline signature and no documentation' do
+    context "when an instance method has a multi-line rbs-inline signature and no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -454,10 +454,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has a multi-line rbs-inline signature with a blank line and no documentation' do
+    context "when an instance method has a multi-line rbs-inline signature with a blank line and no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -471,10 +471,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has an rbs-inline annotation that continues onto indented prose' do
+    context "when an instance method has an rbs-inline annotation that continues onto indented prose" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -488,10 +488,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       end
 
       # RBS reads the indented line as part of the annotation, which it then fails to parse
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has an rbs-inline annotation with a description' do
+    context "when an instance method has an rbs-inline annotation with a description" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -503,10 +503,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has an rbs-inline annotation with a description on the next line' do
+    context "when an instance method has an rbs-inline annotation with a description on the next line" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -519,10 +519,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has an rbs-inline annotation with an empty description' do
+    context "when an instance method has an rbs-inline annotation with an empty description" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -535,10 +535,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has an rbs-inline annotation with a string literal type that contains --' do
+    context "when an instance method has an rbs-inline annotation with a string literal type that contains --" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -550,10 +550,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has documentation below an rbs-inline annotation' do
+    context "when an instance method has documentation below an rbs-inline annotation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -565,10 +565,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has documentation above rbs-inline annotations' do
+    context "when an instance method has documentation above rbs-inline annotations" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -581,10 +581,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has indented documentation above an RBS signature' do
+    context "when an instance method has indented documentation above an RBS signature" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -597,10 +597,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       end
 
       # Indentation continues only an rbs-inline annotation, and none precedes this line
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has indented documentation below an RBS signature' do
+    context "when an instance method has indented documentation below an RBS signature" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -613,10 +613,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
       end
 
       # Sorbet continues a `#:` signature with `#|`, not with indentation
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method has only a blank comment above an RBS signature' do
+    context "when an instance method has only a blank comment above an RBS signature" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -629,13 +629,13 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
   end
 
-  context 'using inline private class method syntax' do
-    context 'with a sig' do
-      context 'documented' do
+  context "using inline private class method syntax" do
+    context "with a sig" do
+      context "documented" do
         let(:source) do
           <<~RUBY
             class Foo
@@ -647,10 +647,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
           RUBY
         end
 
-        it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+        it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
       end
 
-      context 'undocumented' do
+      context "undocumented" do
         let(:source) do
           <<~RUBY
             class Foo
@@ -662,12 +662,12 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
           RUBY
         end
 
-        it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+        it { expect_offense source, "packs/foo/app/public/foo.rb" }
       end
     end
 
-    context 'with no sig' do
-      context 'documented' do
+    context "with no sig" do
+      context "documented" do
         let(:source) do
           <<~RUBY
             class Foo
@@ -678,10 +678,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
           RUBY
         end
 
-        it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+        it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
       end
 
-      context 'undocumented' do
+      context "undocumented" do
         let(:source) do
           <<~RUBY
             class Foo
@@ -692,14 +692,14 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
           RUBY
         end
 
-        it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+        it { expect_offense source, "packs/foo/app/public/foo.rb" }
       end
     end
   end
 
-  context 'using inline private instance method syntax' do
-    context 'with a sig' do
-      context 'documented' do
+  context "using inline private instance method syntax" do
+    context "with a sig" do
+      context "documented" do
         let(:source) do
           <<~RUBY
             class Foo
@@ -711,10 +711,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
           RUBY
         end
 
-        it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+        it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
       end
 
-      context 'undocumented' do
+      context "undocumented" do
         let(:source) do
           <<~RUBY
             class Foo
@@ -726,12 +726,12 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
           RUBY
         end
 
-        it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+        it { expect_offense source, "packs/foo/app/public/foo.rb" }
       end
     end
 
-    context 'with no sig' do
-      context 'documented' do
+    context "with no sig" do
+      context "documented" do
         let(:source) do
           <<~RUBY
             class Foo
@@ -742,10 +742,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
           RUBY
         end
 
-        it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+        it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
       end
 
-      context 'undocumented' do
+      context "undocumented" do
         let(:source) do
           <<~RUBY
             class Foo
@@ -756,13 +756,13 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
           RUBY
         end
 
-        it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+        it { expect_offense source, "packs/foo/app/public/foo.rb" }
       end
     end
   end
 
-  context 'when a method is defined inside a block' do
-    context 'when the block takes no parameters and the method is undocumented' do
+  context "when a method is defined inside a block" do
+    context "when the block takes no parameters and the method is undocumented" do
       let(:source) do
         <<~RUBY
           Foo = Struct.new(:a) do
@@ -773,10 +773,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when the block takes no parameters and the method is documented' do
+    context "when the block takes no parameters and the method is documented" do
       let(:source) do
         <<~RUBY
           Foo = Struct.new(:a) do
@@ -787,10 +787,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when the method has a sig and documentation above the sig' do
+    context "when the method has a sig and documentation above the sig" do
       let(:source) do
         <<~RUBY
           Foo = Data.define(:a) do
@@ -802,10 +802,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when the method has a sig and no documentation' do
+    context "when the method has a sig and no documentation" do
       let(:source) do
         <<~RUBY
           Foo = Data.define(:a) do
@@ -817,10 +817,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when the block takes parameters' do
+    context "when the block takes parameters" do
       let(:source) do
         <<~RUBY
           Foo = Struct.new(:a) do |klass|
@@ -831,12 +831,12 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
   end
 
-  context 'when RequireForNonPublicMethods is true' do
-    context 'when a private section precedes an undocumented instance method' do
+  context "when RequireForNonPublicMethods is true" do
+    context "when a private section precedes an undocumented instance method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -849,10 +849,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a protected section precedes an undocumented instance method' do
+    context "when a protected section precedes an undocumented instance method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -865,10 +865,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a private section precedes an undocumented sig and instance method' do
+    context "when a private section precedes an undocumented sig and instance method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -882,10 +882,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a private section in a singleton class precedes an undocumented instance method' do
+    context "when a private section in a singleton class precedes an undocumented instance method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -900,10 +900,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a private section precedes a documented instance method with a sig' do
+    context "when a private section precedes a documented instance method with a sig" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -917,10 +917,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a private section precedes an undocumented singleton method' do
+    context "when a private section precedes an undocumented singleton method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -933,10 +933,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when private_class_method names an undocumented singleton method after its definition' do
+    context "when private_class_method names an undocumented singleton method after its definition" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -948,20 +948,20 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
   end
 
-  context 'when RequireForNonPublicMethods is not configured' do
+  context "when RequireForNonPublicMethods is not configured" do
     let(:config) do
       RuboCop::Config.new(
-        'Style/CommentAnnotation' => {
-          'Keywords' => %w(TODO FIXME OPTIMIZE HACK REVIEW),
+        "Style/CommentAnnotation" => {
+          "Keywords" => %w(TODO FIXME OPTIMIZE HACK REVIEW),
         }
       )
     end
 
-    context 'when a public method has no documentation' do
+    context "when a public method has no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -972,10 +972,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a private section precedes an undocumented instance method' do
+    context "when a private section precedes an undocumented instance method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -987,10 +987,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a private section precedes an undocumented sig and instance method' do
+    context "when a private section precedes an undocumented sig and instance method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1003,10 +1003,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a protected section precedes an undocumented instance method' do
+    context "when a protected section precedes an undocumented instance method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1018,10 +1018,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a private section precedes an undocumented method in a singleton class block' do
+    context "when a private section precedes an undocumented method in a singleton class block" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1035,10 +1035,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a private section precedes an undocumented sig and method in a singleton class block' do
+    context "when a private section precedes an undocumented sig and method in a singleton class block" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1053,10 +1053,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an undocumented instance method uses the private modifier' do
+    context "when an undocumented instance method uses the private modifier" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1066,10 +1066,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an undocumented singleton method uses the private_class_method modifier' do
+    context "when an undocumented singleton method uses the private_class_method modifier" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1079,10 +1079,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a private section is followed by a public section and an undocumented instance method' do
+    context "when a private section is followed by a public section and an undocumented instance method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1097,10 +1097,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an undocumented instance method uses the protected modifier' do
+    context "when an undocumented instance method uses the protected modifier" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1110,10 +1110,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an undocumented method uses the module_function modifier' do
+    context "when an undocumented method uses the module_function modifier" do
       let(:source) do
         <<~RUBY
           module Foo
@@ -1124,10 +1124,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a documented method uses the module_function modifier' do
+    context "when a documented method uses the module_function modifier" do
       let(:source) do
         <<~RUBY
           module Foo
@@ -1138,12 +1138,12 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
     # A bare `private` or `protected` only changes the visibility of instance
     # methods, so a singleton method defined after one is still public.
-    context 'when a private section precedes an undocumented singleton method' do
+    context "when a private section precedes an undocumented singleton method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1156,10 +1156,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a protected section precedes an undocumented singleton method' do
+    context "when a protected section precedes an undocumented singleton method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1172,10 +1172,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when private_class_method names an undocumented singleton method after its definition' do
+    context "when private_class_method names an undocumented singleton method after its definition" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1186,10 +1186,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when self.private_class_method names an undocumented singleton method after its definition' do
+    context "when self.private_class_method names an undocumented singleton method after its definition" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1200,10 +1200,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when private_class_method names several methods including an undocumented singleton method' do
+    context "when private_class_method names several methods including an undocumented singleton method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1220,10 +1220,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when private_class_method names a different method than an undocumented singleton method' do
+    context "when private_class_method names a different method than an undocumented singleton method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1239,24 +1239,24 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
   end
 
-  context 'when AllowedMethods is configured' do
+  context "when AllowedMethods is configured" do
     let(:config) do
       RuboCop::Config.new(
-        'Style/CommentAnnotation' => {
-          'Keywords' => %w(TODO FIXME OPTIMIZE HACK REVIEW),
+        "Style/CommentAnnotation" => {
+          "Keywords" => %w(TODO FIXME OPTIMIZE HACK REVIEW),
         },
-        'Packs/DocumentedPublicApis' => {
-          'AllowedMethods' => %w(bar),
-          'RequireForNonPublicMethods' => true,
+        "Packs/DocumentedPublicApis" => {
+          "AllowedMethods" => %w(bar),
+          "RequireForNonPublicMethods" => true,
         }
       )
     end
 
-    context 'when an allowed instance method has no documentation' do
+    context "when an allowed instance method has no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1266,10 +1266,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an allowed private instance method has no documentation' do
+    context "when an allowed private instance method has no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1281,10 +1281,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an instance method outside AllowedMethods has no documentation' do
+    context "when an instance method outside AllowedMethods has no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1295,10 +1295,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when an allowed singleton method has no documentation' do
+    context "when an allowed singleton method has no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1308,10 +1308,10 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
 
-    context 'when a singleton method outside AllowedMethods has no documentation' do
+    context "when a singleton method outside AllowedMethods has no documentation" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1322,23 +1322,23 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_offense source, 'packs/foo/app/public/foo.rb' }
+      it { expect_offense source, "packs/foo/app/public/foo.rb" }
     end
   end
 
-  context 'when RequireForNonPublicMethods is false' do
+  context "when RequireForNonPublicMethods is false" do
     let(:config) do
       RuboCop::Config.new(
-        'Style/CommentAnnotation' => {
-          'Keywords' => %w(TODO FIXME OPTIMIZE HACK REVIEW),
+        "Style/CommentAnnotation" => {
+          "Keywords" => %w(TODO FIXME OPTIMIZE HACK REVIEW),
         },
-        'Packs/DocumentedPublicApis' => {
-          'RequireForNonPublicMethods' => false,
+        "Packs/DocumentedPublicApis" => {
+          "RequireForNonPublicMethods" => false,
         }
       )
     end
 
-    context 'when a private section precedes an undocumented instance method' do
+    context "when a private section precedes an undocumented instance method" do
       let(:source) do
         <<~RUBY
           class Foo
@@ -1350,7 +1350,7 @@ RSpec.describe RuboCop::Cop::Packs::DocumentedPublicApis, :config do
         RUBY
       end
 
-      it { expect_no_offenses source, 'packs/foo/app/public/foo.rb' }
+      it { expect_no_offenses source, "packs/foo/app/public/foo.rb" }
     end
   end
 end

@@ -1,7 +1,7 @@
 # typed: strict
 # frozen_string_literal: true
 
-require 'rubocop-sorbet'
+require "rubocop-sorbet"
 
 module RuboCop
   module Cop
@@ -36,7 +36,7 @@ module RuboCop
 
         #: -> void
         def on_new_investigation
-          return unless processed_source.path.include?('app/public')
+          return unless processed_source.path.include?("app/public")
 
           super
         end
