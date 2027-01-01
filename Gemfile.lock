@@ -38,7 +38,7 @@ GEM
     erubi (1.13.1)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    json (3.2.0)
+    json (3.3.2)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
     logger (1.7.0)
@@ -48,7 +48,7 @@ GEM
     netrc (0.11.0)
     packs-specification (0.0.11)
       sorbet-runtime
-    parallel (2.3.0)
+    parallel (2.3.1)
     parse_packwerk (0.28.0)
       bigdecimal
       sorbet-runtime
@@ -62,13 +62,13 @@ GEM
     rbi (0.5.0)
       prism (~> 1.0)
       rbs (>= 4.0.1)
-    rbs (4.2.1.pre.1)
+    rbs (4.4.1)
       logger
       prism (>= 1.6.0)
       tsort
-    regexp_parser (2.13.4)
+    regexp_parser (2.14.2)
     require-hooks (0.5.1)
-    rexml (3.4.4)
+    rexml (3.5.3)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
       rspec-expectations (~> 3.13.0)
@@ -102,7 +102,7 @@ GEM
       activesupport
       bundler
       rubocop (>= 1.72.2)
-    rubocop-gusto (11.12.0)
+    rubocop-gusto (12.5.0)
       code_teams
       lint_roller
       rubocop (>= 1.76)
@@ -119,7 +119,7 @@ GEM
     rubocop-rake (0.7.1)
       lint_roller (~> 1.1)
       rubocop (>= 1.72.1)
-    rubocop-rspec (3.11.0)
+    rubocop-rspec (3.12.0)
       lint_roller (~> 1.1)
       rubocop (~> 1.92)
     rubocop-sorbet (0.17.2)
@@ -132,17 +132,17 @@ GEM
     rubydex (0.4.1-x86_64-darwin)
     rubydex (0.4.1-x86_64-linux)
     securerandom (0.4.1)
-    simplecov (1.3.2)
+    simplecov (1.3.3)
     smart_todo (1.11.0)
       prism (~> 1.0)
-    sorbet (0.6.13724)
-      sorbet-static (= 0.6.13724)
-    sorbet-runtime (0.6.13724)
-    sorbet-static (0.6.13724-universal-darwin)
-    sorbet-static (0.6.13724-x86_64-linux)
-    sorbet-static-and-runtime (0.6.13724)
-      sorbet (= 0.6.13724)
-      sorbet-runtime (= 0.6.13724)
+    sorbet (0.6.13817)
+      sorbet-static (= 0.6.13817)
+    sorbet-runtime (0.6.13817)
+    sorbet-static (0.6.13817-universal-darwin)
+    sorbet-static (0.6.13817-x86_64-linux)
+    sorbet-static-and-runtime (0.6.13817)
+      sorbet (= 0.6.13817)
+      sorbet-runtime (= 0.6.13817)
     spoom (1.8.14)
       erubi (>= 1.10.0)
       prism (>= 0.28.0)
@@ -171,7 +171,7 @@ GEM
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
     uri (1.1.2)
-    yard (0.9.45)
+    yard (0.9.47)
 
 PLATFORMS
   universal-darwin
